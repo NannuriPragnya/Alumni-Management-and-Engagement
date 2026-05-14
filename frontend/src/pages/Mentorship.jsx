@@ -20,7 +20,7 @@ export default function Mentorship() {
 
   const loadMentorships = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/alumni/mentorship', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/alumni/mentorship', {
         headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
       });
       const data = await response.json();
@@ -32,7 +32,7 @@ export default function Mentorship() {
 
   const loadAvailableMentors = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/alumni', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/alumni', {
         headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
       });
       const data = await response.json();
@@ -54,7 +54,7 @@ export default function Mentorship() {
       setFeedback('Select a mentor and write a message.');
       return;
     }
-    const response = await fetch('http://localhost:5000/api/alumni/mentorship', {
+    const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/alumni/mentorship', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -78,7 +78,7 @@ export default function Mentorship() {
   const cancelRequest = async (id) => {
     // Assuming cancel by deleting the request
     try {
-      const response = await fetch(`http://localhost:5000/api/alumni/mentorship/${id}`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/alumni/mentorship/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
       });
@@ -94,7 +94,7 @@ export default function Mentorship() {
 
   const handleResponse = async (id, statusChoice) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/alumni/mentorship/${id}/respond`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/alumni/mentorship/${id}/respond`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

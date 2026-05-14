@@ -56,7 +56,7 @@ export default function Community() {
 
   const loadCommunity = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/community', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/community', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -71,7 +71,7 @@ export default function Community() {
   const loadStoryDetail = async (storyId) => {
     if (!storyId) return;
     try {
-      const response = await fetch(`http://localhost:5000/api/stories/${storyId}`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/stories/${storyId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -113,7 +113,7 @@ export default function Community() {
       return;
     }
     try {
-      const response = await fetch('http://localhost:5000/api/community/posts', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/community/posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ content: postContent.trim(), type: postType }),
@@ -138,7 +138,7 @@ export default function Community() {
 
   const toggleFeedLike = async (postId) => {
     try {
-      await fetch(`http://localhost:5000/api/community/posts/${postId}/like`, {
+      await fetch(`https://alumni-management-and-engagement.onrender.com/api/community/posts/${postId}/like`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -156,7 +156,7 @@ export default function Community() {
     const text = (commentInputs[postId] || '').trim();
     if (!text) return;
     try {
-      await fetch(`http://localhost:5000/api/community/posts/${postId}/comments`, {
+      await fetch(`https://alumni-management-and-engagement.onrender.com/api/community/posts/${postId}/comments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ text }),
@@ -213,7 +213,7 @@ export default function Community() {
       return;
     }
     try {
-      const response = await fetch('http://localhost:5000/api/stories', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/stories', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
@@ -241,7 +241,7 @@ export default function Community() {
 
   const likeStory = async () => {
     if (!selectedStory) return;
-    await fetch(`http://localhost:5000/api/stories/${selectedStory.id}/like`, {
+    await fetch(`https://alumni-management-and-engagement.onrender.com/api/stories/${selectedStory.id}/like`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -251,7 +251,7 @@ export default function Community() {
 
   const postStoryComment = async () => {
     if (!selectedStory || !storyComment.trim()) return;
-    await fetch(`http://localhost:5000/api/stories/${selectedStory.id}/comments`, {
+    await fetch(`https://alumni-management-and-engagement.onrender.com/api/stories/${selectedStory.id}/comments`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({ text: storyComment }),
@@ -265,7 +265,7 @@ export default function Community() {
     if (!selectedStory || role !== 'student') return;
     const message = prompt('Enter mentorship request message');
     if (!message) return;
-    await fetch('http://localhost:5000/api/alumni/mentorship', {
+    await fetch('https://alumni-management-and-engagement.onrender.com/api/alumni/mentorship', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({ mentorId: selectedStory.userId, studentId: currentUserId, message }),

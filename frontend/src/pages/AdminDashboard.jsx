@@ -61,7 +61,7 @@ export default function AdminDashboard() {
   }, []);
 
   const fetchAdminEvents = () => {
-    fetch('http://localhost:5000/api/events', {
+    fetch('https://alumni-management-and-engagement.onrender.com/api/events', {
       headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
     })
       .then((res) => res.json())
@@ -93,7 +93,7 @@ export default function AdminDashboard() {
   };
 
   const fetchStats = () => {
-    fetch('http://localhost:5000/api/admin/stats', {
+    fetch('https://alumni-management-and-engagement.onrender.com/api/admin/stats', {
       headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
     })
       .then(async (res) => {
@@ -133,7 +133,7 @@ export default function AdminDashboard() {
   };
 
   const fetchUsers = () => {
-    fetch('http://localhost:5000/api/admin/users', {
+    fetch('https://alumni-management-and-engagement.onrender.com/api/admin/users', {
       headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
     })
       .then(async (res) => {
@@ -150,7 +150,7 @@ export default function AdminDashboard() {
   };
 
   const fetchMentorships = () => {
-    fetch('http://localhost:5000/api/admin/mentorships', {
+    fetch('https://alumni-management-and-engagement.onrender.com/api/admin/mentorships', {
       headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
     })
       .then(async (res) => {
@@ -167,7 +167,7 @@ export default function AdminDashboard() {
   };
 
   const fetchDonations = () => {
-    fetch('http://localhost:5000/api/donations', {
+    fetch('https://alumni-management-and-engagement.onrender.com/api/donations', {
       headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
     })
       .then((res) => res.json())
@@ -198,7 +198,7 @@ export default function AdminDashboard() {
       const params = new URLSearchParams();
       if (q) params.set('q', q);
       if (status) params.set('status', status);
-      const res = await fetch(`http://localhost:5000/api/events/${eventId}/responses?${params.toString()}`, {
+      const res = await fetch(`https://alumni-management-and-engagement.onrender.com/api/events/${eventId}/responses?${params.toString()}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -223,7 +223,7 @@ export default function AdminDashboard() {
       params.set('pageSize', '10');
       if (q) params.set('q', q);
       if (mode) params.set('mode', mode);
-      const res = await fetch(`http://localhost:5000/api/events/${eventId}/participants?${params.toString()}`, {
+      const res = await fetch(`https://alumni-management-and-engagement.onrender.com/api/events/${eventId}/participants?${params.toString()}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -261,7 +261,7 @@ export default function AdminDashboard() {
     if (!editingEventId) return;
     setEventMessage('');
     try {
-      const res = await fetch(`http://localhost:5000/api/events/${editingEventId}`, {
+      const res = await fetch(`https://alumni-management-and-engagement.onrender.com/api/events/${editingEventId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
@@ -286,7 +286,7 @@ export default function AdminDashboard() {
     if (!editingEventId) return;
     setEventMessage('');
     try {
-      const res = await fetch(`http://localhost:5000/api/events/${editingEventId}/post-update`, {
+      const res = await fetch(`https://alumni-management-and-engagement.onrender.com/api/events/${editingEventId}/post-update`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({

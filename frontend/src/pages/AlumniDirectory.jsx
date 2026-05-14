@@ -26,7 +26,7 @@ export default function AlumniDirectory() {
       const params = new URLSearchParams();
       if (query.trim()) params.append('query', query.trim());
 
-      const response = await fetch(`http://localhost:5000/api/alumni?${params}`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/alumni?${params}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
       });
       const data = await response.json();
@@ -50,7 +50,7 @@ export default function AlumniDirectory() {
 
     const studentId = parseInt(localStorage.getItem('alumni_connect_user_id'), 10);
     try {
-      const response = await fetch('http://localhost:5000/api/alumni/mentorship', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/alumni/mentorship', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

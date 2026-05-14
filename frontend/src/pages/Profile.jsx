@@ -7,7 +7,7 @@ export default function Profile() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/profile/me', {
+    fetch('https://alumni-management-and-engagement.onrender.com/api/profile/me', {
       headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
     })
       .then(async (res) => {
@@ -42,7 +42,7 @@ export default function Profile() {
 
   const saveProfile = async (event) => {
     event.preventDefault();
-    const res = await fetch('http://localhost:5000/api/profile/me', {
+    const res = await fetch('https://alumni-management-and-engagement.onrender.com/api/profile/me', {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',

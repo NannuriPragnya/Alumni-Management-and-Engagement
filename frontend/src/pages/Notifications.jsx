@@ -4,7 +4,7 @@ export default function Notifications() {
   const [notifications, setNotifications] = useState([]);
 
   const loadNotifications = () => {
-    fetch('http://localhost:5000/api/notifications', {
+    fetch('https://alumni-management-and-engagement.onrender.com/api/notifications', {
       headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
     })
       .then((res) => res.json())

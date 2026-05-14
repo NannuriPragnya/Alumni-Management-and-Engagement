@@ -16,7 +16,7 @@ export default function TeacherChat() {
       const params = new URLSearchParams();
       if (query.trim()) params.append('query', query.trim());
 
-      const response = await fetch(`http://localhost:5000/api/alumni?${params}`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/alumni?${params}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
       });
       const data = await response.json();
@@ -30,7 +30,7 @@ export default function TeacherChat() {
 
   const fetchActiveChats = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/teacher/chats', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/teacher/chats', {
         headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
       });
       const data = await response.json();

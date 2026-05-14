@@ -17,7 +17,7 @@ export default function Chat() {
   const loadChat = async () => {
     if (!partnerId) return;
     try {
-      const response = await fetch(`http://localhost:5000/api/messages?withUserId=${partnerId}`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/messages?withUserId=${partnerId}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
       });
       const data = await response.json();
@@ -30,7 +30,7 @@ export default function Chat() {
   const checkMentorship = async () => {
     if (!mentorshipId) return;
     try {
-      const response = await fetch('http://localhost:5000/api/alumni/mentorship', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/alumni/mentorship', {
         headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
       });
       const data = await response.json();
@@ -53,7 +53,7 @@ export default function Chat() {
   const sendChat = async () => {
     if (!draft.trim() || !partnerId) return;
     try {
-      const response = await fetch('http://localhost:5000/api/messages', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/messages', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

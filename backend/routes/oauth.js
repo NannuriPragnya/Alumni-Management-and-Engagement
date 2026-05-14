@@ -14,7 +14,7 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL: 'http://localhost:5000/api/oauth/google/callback',
+      callbackURL: 'https://alumni-management-and-engagement.onrender.com/api/oauth/google/callback',
     },
     (accessToken, refreshToken, profile, done) => {
       const email = profile.emails[0].value;
@@ -76,7 +76,7 @@ router.get(
 router.get('/linkedin', (req, res) => {
   try {
     const clientId = process.env.LINKEDIN_CLIENT_ID;
-    const callbackUrl = process.env.LINKEDIN_CALLBACK_URL || 'http://localhost:5000/api/oauth/linkedin/callback';
+    const callbackUrl = process.env.LINKEDIN_CALLBACK_URL || 'https://alumni-management-and-engagement.onrender.com/api/oauth/linkedin/callback';
     if (!clientId) {
       return res.redirect(`${FRONTEND_URL}/login?error=auth_error`);
     }
@@ -123,7 +123,7 @@ router.get(
 
       const clientId = process.env.LINKEDIN_CLIENT_ID;
       const clientSecret = process.env.LINKEDIN_CLIENT_SECRET;
-      const callbackUrl = process.env.LINKEDIN_CALLBACK_URL || 'http://localhost:5000/api/oauth/linkedin/callback';
+      const callbackUrl = process.env.LINKEDIN_CALLBACK_URL || 'https://alumni-management-and-engagement.onrender.com/api/oauth/linkedin/callback';
 
       const tokenParams = new URLSearchParams({
         grant_type: 'authorization_code',

@@ -13,7 +13,7 @@ export default function Donations() {
   const isAlumni = role === 'alumni';
 
   const loadHistory = () => {
-    fetch('http://localhost:5000/api/donations', {
+    fetch('https://alumni-management-and-engagement.onrender.com/api/donations', {
       headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
     })
       .then((res) => res.json())
@@ -23,7 +23,7 @@ export default function Donations() {
 
   useEffect(() => {
     loadHistory();
-    fetch('http://localhost:5000/api/donations/payment-mode', {
+    fetch('https://alumni-management-and-engagement.onrender.com/api/donations/payment-mode', {
       headers: { Authorization: `Bearer ${localStorage.getItem('alumni_connect_token')}` },
     })
       .then((res) => res.json())
@@ -74,7 +74,7 @@ export default function Donations() {
     setIsLoadingOrder(true);
 
     try {
-      const orderResponse = await fetch('http://localhost:5000/api/donations/create-order', {
+      const orderResponse = await fetch('https://alumni-management-and-engagement.onrender.com/api/donations/create-order', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -95,7 +95,7 @@ export default function Donations() {
         setMessage('🔄 Processing payment... (Mock Mode)');
         setTimeout(async () => {
           try {
-            const verifyResponse = await fetch('http://localhost:5000/api/donations/verify-payment', {
+            const verifyResponse = await fetch('https://alumni-management-and-engagement.onrender.com/api/donations/verify-payment', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -137,7 +137,7 @@ export default function Donations() {
         handler: async (response) => {
           setMessage('🔄 Verifying payment...');
           try {
-            const verifyResponse = await fetch('http://localhost:5000/api/donations/verify-payment', {
+            const verifyResponse = await fetch('https://alumni-management-and-engagement.onrender.com/api/donations/verify-payment', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',

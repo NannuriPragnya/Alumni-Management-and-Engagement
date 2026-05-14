@@ -44,7 +44,7 @@ export default function EventDetails() {
 
   useEffect(() => {
     const id = parseInt(eventId, 10);
-    fetch('http://localhost:5000/api/events')
+    fetch('https://alumni-management-and-engagement.onrender.com/api/events')
       .then((res) => res.json())
       .then((data) => {
         const allEvents = Array.isArray(data.events) ? data.events : [];
@@ -109,7 +109,7 @@ export default function EventDetails() {
     setRsvpMessage('');
     try {
       const token = localStorage.getItem('alumni_connect_token');
-      const response = await fetch(`http://localhost:5000/api/events/${event.id}/respond`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/events/${event.id}/respond`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -148,7 +148,7 @@ export default function EventDetails() {
     }
     
     try {
-      const response = await fetch(`http://localhost:5000/api/events/${event.id}/register`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/events/${event.id}/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -202,7 +202,7 @@ export default function EventDetails() {
     const members = [leader, ...teammates].filter((m) => m.name && m.email);
 
     try {
-      const response = await fetch(`http://localhost:5000/api/events/${event.id}/register`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/events/${event.id}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
@@ -237,7 +237,7 @@ export default function EventDetails() {
 
     try {
       const token = localStorage.getItem('alumni_connect_token');
-      const response = await fetch(`http://localhost:5000/api/events/${event.id}/register`, {
+      const response = await fetch(`https://alumni-management-and-engagement.onrender.com/api/events/${event.id}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({

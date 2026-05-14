@@ -44,7 +44,7 @@ export default function Login() {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -62,11 +62,11 @@ export default function Login() {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = 'http://localhost:5000/api/oauth/google';
+    window.location.href = 'https://alumni-management-and-engagement.onrender.com/api/oauth/google';
   };
 
   const handleLinkedInLogin = () => {
-    window.location.href = 'http://localhost:5000/api/oauth/linkedin';
+    window.location.href = 'https://alumni-management-and-engagement.onrender.com/api/oauth/linkedin';
   };
 
   return (

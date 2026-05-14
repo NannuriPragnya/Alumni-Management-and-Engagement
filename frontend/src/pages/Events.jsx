@@ -39,7 +39,7 @@ export default function Events() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/events')
+    fetch('https://alumni-management-and-engagement.onrender.com/api/events')
       .then(res => res.json())
       .then(data => {
         const apiEvents = Array.isArray(data.events) ? data.events : [];
@@ -116,7 +116,7 @@ export default function Events() {
 
     try {
       const token = localStorage.getItem('alumni_connect_token');
-      const response = await fetch('http://localhost:5000/api/events', {
+      const response = await fetch('https://alumni-management-and-engagement.onrender.com/api/events', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

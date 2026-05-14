@@ -14,7 +14,7 @@ export default function Landing() {
 
     const load = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/donations/recent');
+        const res = await fetch('https://alumni-management-and-engagement.onrender.com/api/donations/recent');
         const data = await res.json().catch(() => []);
         if (!res.ok) throw new Error(data?.message || 'Failed to load donors');
         if (!alive) return;
